@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio de Julien Zanetta, à la recherche d'un apprentissage en exploitation et infrastructure.">
+    <title>Julien Zanetta | Portfolio</title>
+
+    <style>
+        :root {
+            --navy: #10243a;
+            --blue: #176b9c;
+            --turquoise: #16b8b0;
+            --white: #ffffff;
+            --light: #f2f6fa;
+            --text: #263849;
+            --muted: #637589;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        header {
+            background: var(--white);
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px #00000010;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: var(--navy);
+        }
+
+        .logo span {
+            color: var(--turquoise);
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a:hover {
+            color: var(--turquoise);
+        }
+
+        .menu-button {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        .hero {
+            min-height: 550px;
+            padding: 100px 8%;
+            background: linear-gradient(120deg, var(--light), #e5f5f5);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .tag {
+            color: var(--blue);
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: clamp(32px, 5vw, 55px);
+            color: var(--navy);
+            margin-bottom: 15px;
+        }
+
+        h1 span {
+            color: var(--blue);
+        }
+
+        .hero h2 {
+            color: var(--turquoise);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            background: var(--blue);
+            color: var(--white);
+            padding: 13px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: var(--turquoise);
+        }
+
+        .hero-card {
+            background: var(--white);
+            padding: 35px;
+            border-radius: 15px;
+            max-width: 330px;
+            box-shadow: 0 10px 30px #00000010;
+        }
+
+        section {
+            padding: 80px 8%;
+            scroll-margin-top: 85px;
+        }
+
+        .alternate {
+            background: var(--light);
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-size: 30px;
+        }
+
+        .text-card {
+            max-width: 850px;
+            margin: auto;
+            padding: 30px;
+            background: var(--light);
+            border-left: 4px solid var(--turquoise);
+            border-radius: 10px;
+        }
+
+        .text-card p {
+            margin-bottom: 15px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .project-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px #00000010;
+        }
+
+        .project-card h3 {
+            color: var(--navy);
+            margin: 12px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 5px 12px;
+            background: #e5f5f5;
+            color: var(--blue);
+            border-radius: 20px;
+        }
+
+        .timeline {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .timeline-item {
+            border-left: 2px solid var(--turquoise);
+            padding: 0 0 35px 25px;
+        }
+
+        .timeline-item h3 {
+            color: var(--navy);
+        }
+
+        .date {
+            color: var(--blue);
+            font-weight: bold;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .skill-card {
+            background: var(--white);
+            padding: 20px 10px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .skill-card h3 {
+            color: var(--navy);
+            margin: 10px 0;
+        }
+
+        .language-card, .contact-card {
+            max-width: 500px;
+            margin: 30px auto 0;
+            padding: 25px;
+            background: var(--white);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .contact-card p {
+            margin: 12px 0;
+        }
+
+        .contact-card a {
+            color: var(--blue);
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            background: var(--navy);
+            color: var(--white);
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media (max-width: 850px) {
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .menu-button {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 20px;
+                flex-direction: column;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            .hero {
+                padding: 65px 6%;
+            }
+
+            section {
+                padding: 60px 6%;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="#accueil" class="logo">JZ<span>.</span></a>
+
+        <button class="menu-button" id="menu-button"
+            aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+
+        <nav id="navigation">
+            <a href="#accueil">Accueil</a>
+            <a href="#motivation">Motivation</a>
+            <a href="#projets">Projets</a>
+            <a href="#parcours">Parcours</a>
+            <a href="#competences">Compétences</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ACCUEIL -->
+
+        <section class="hero" id="accueil">
+
+            <div class="hero-content">
+
+                <p class="tag">PORTFOLIO INFORMATIQUE</p>
+
+                <h1>Bonjour, je suis <span>Julien Zanetta</span>.</h1>
+
+                <h2>Futur professionnel en exploitation et infrastructure</h2>
+
+                <p>
+                    Élève en 11 VP, je suis actuellement à la recherche
+                    d'une place d'apprentissage dans le domaine de
+                    l'exploitation et de l'infrastructure informatique.
+                    Je suis curieux, motivé et passionné par les ordinateurs,
+                    les réseaux et les nouvelles technologies.
+                </p>
+
+                <a href="#contact" class="button">Me contacter</a>
+
+            </div>
+
+            <div class="hero-card">
+
+                <h2>Mon objectif</h2>
+
+                <p>
+                    Trouver une place d'apprentissage en exploitation
+                    et infrastructure afin de développer mes connaissances
+                    et mes compétences dans le domaine informatique.
+                </p>
+
+                <p>🟢 À la recherche d'un apprentissage</p>
+
+            </div>
+
+        </section>
+
+        <!-- MOTIVATION -->
+
+        <section id="motivation">
+
+            <div class="section-heading">
+
+                <p class="tag">MON PARCOURS</p>
+
+                <h2>Pourquoi l'informatique ?</h2>
+
+            </div>
+
+            <div class="text-card">
+
+                <p>
+                    J'ai choisi cette orientation après avoir effectué
+                    un stage d'une journée chez Assura SA.
+                    Cette expérience m'a permis de découvrir les composants
+                    d'un ordinateur et m'a donné envie d'en apprendre
+                    davantage sur l'informatique.
+                </p>
+
+                <p>
+                    Je m'intéresse particulièrement aux infrastructures
+                    informatiques, aux réseaux, aux systèmes et à leur
+                    fonctionnement.
+                </p>
+
+                <p>
+                    Je souhaite effectuer un apprentissage en exploitation
+                    et infrastructure pour acquérir de l'expérience,
+                    apprendre auprès de professionnels et développer
+                    mes compétences techniques.
+                </p>
+
+                <p>
+                    Je débute dans ce domaine, mais je suis motivé,
+                    curieux et prêt à apprendre.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- PROJETS -->
+
+        <section class="alternate" id="projets">
+
+            <div class="section-heading">
+
+                <p class="tag">MES EXPÉRIENCES</p>
+
+                <h2>Mes premiers projets</h2>
+
+            </div>
+
+            <div class="project-grid">
+
+                <article class="project-card">
+
+                    <div>🌐</div>
+
+                    <h3>Connexion réseau</h3>
+
+                    <p>
+                        J'ai réalisé un exercice consistant à connecter
+                        deux ordinateurs avec deux routeurs.
+                        Cela m'a permis de découvrir les bases
+                        de la mise en réseau.
+                    </p>
+
+                    <span class="badge">Réseaux informatiques</span>
+
+                </article>
+
+                <article class="project-card">
+
+                    <div>🖥️</div>
+
+                    <h3>Découverte des composants</h3>
+
+                    <p>
+                        J'ai appris à reconnaître plusieurs composants :
+                        la RAM, la carte graphique, le processeur
+                        et la carte mère.
+                    </p>
+
+                    <span class="badge">Matériel informatique</span>
+
+                </article>
+
+                <article class="project-card">
+
+                    <div>🤖</div>
+
+                    <h3>Création d'une application avec l'IA</h3>
+
+                    <p>
+                        Je développe actuellement ma propre application
+                        avec l'aide de l'intelligence artificielle
+                        en utilisant Lovable.
+                    </p>
+
+                    <p>
+                        Mon objectif est de créer gratuitement un logiciel
+                        de montage vidéo inspiré d'Adobe Premiere Pro,
+                        avec des fonctionnalités permettant de monter
+                        des vidéos facilement.
+                    </p>
+
+                    <span class="badge">Développement et intelligence artificielle</span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- PARCOURS -->
+
+        <section id="parcours">
+
+            <div class="section-heading">
+
+                <p class="tag">MON HISTOIRE</p>
+
+                <h2>Stages et parcours</h2>
+
+            </div>
+
+            <div class="timeline">
+
+                <article class="timeline-item">
+
+                    <p class="date">Actuellement</p>
+
+                    <h3>École - 11 VP</h3>
+
+                    <p>
+                        Je poursuis ma scolarité et prépare mon entrée
+                        dans le monde professionnel.
+                        Je recherche une place d'apprentissage
+                        en exploitation et infrastructure.
+                    </p>
+
+                </article>
+
+                <article class="timeline-item">
+
+                    <p class="date">Stage d'une journée</p>
+
+                    <h3>Assura SA</h3>
+
+                    <p>
+                        Découverte du matériel informatique
+                        et reconnaissance des composants d'un PC.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- COMPÉTENCES -->
+
+        <section class="alternate" id="competences">
+
+            <div class="section-heading">
+
+                <p class="tag">CE QUE JE CONNAIS</p>
+
+                <h2>Mes compétences</h2>
+
+            </div>
+
+            <div class="skills-grid">
+
+                <div class="skill-card">
+                    <div>🧠</div>
+                    <h3>RAM</h3>
+                    <p>Bases</p>
+                </div>
+
+                <div class="skill-card">
+                    <div>🎮</div>
+                    <h3>Carte graphique</h3>
+                    <p>Bases</p>
+                </div>
+
+                <div class="skill-card">
+                    <div>⚙️</div>
+                    <h3>Processeur</h3>
+                    <p>Bases</p>
+                </div>
+
+                <div class="skill-card">
+                    <div>🔌</div>
+                    <h3>Carte mère</h3>
+                    <p>Bases</p>
+                </div>
+
+                <div class="skill-card">
+                    <div>🌐</div>
+                    <h3>Réseaux</h3>
+                    <p>Première pratique</p>
+                </div>
+
+            </div>
+
+            <div class="language-card">
+
+                <h3>Mes langues</h3>
+
+                <p>🇫🇷 Français : langue maîtrisée</p>
+
+                <p>🇬🇧 Anglais : conversation basique</p>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT -->
+
+        <section id="contact">
+
+            <div class="section-heading">
+
+                <p class="tag">ÉCHANGEONS</p>
+
+                <h2>Me contacter</h2>
+
+                <p>
+                    Je serais heureux de pouvoir vous rencontrer
+                    et vous présenter ma motivation pour effectuer
+                    un apprentissage en exploitation et infrastructure.
+                </p>
+
+            </div>
+
+            <div class="contact-card">
+
+                <p>
+                    📧
+                    <a href="mailto:julzanet@gmail.com">
+                        julzanet@gmail.com
+                    </a>
+                </p>
+
+                <p>
+                    💻
+                    <a href="https://github.com/julzanet-dot"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Mon profil GitHub
+                    </a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+
+    <footer>
+
+        <p>
+            © <span id="year"></span>
+            Julien Zanetta - Portfolio informatique
+        </p>
+
+        <p>Créé avec HTML, CSS et JavaScript.</p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const menuButton = document.getElementById("menu-button");
+        const navigation = document.getElementById("navigation");
+
+        menuButton.addEventListener("click", () => {
+
+            navigation.classList.toggle("active");
+
+            const isOpen = navigation.classList.contains("active");
+
+            menuButton.setAttribute("aria-expanded", isOpen);
+
+            menuButton.textContent = isOpen ? "✕" : "☰";
+
+        });
+
+        navigation.querySelectorAll("a").forEach((link) => {
+
+            link.addEventListener("click", () => {
+
+                navigation.classList.remove("active");
+
+                menuButton.setAttribute("aria-expanded", "false");
+
+                menuButton.textContent = "☰";
+
+            });
+
+        });
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
+</body>
+</html>
